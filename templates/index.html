@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Mini Notes</h1>
+            <p>Your personal space for thoughts and ideas.</p>
+        </header>
+
+        <section class="note-form">
+            <h2>Create a Note</h2>
+
+            <form action="/add" method="POST">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Note title"
+                    required
+                >
+
+                <textarea
+                    name="content"
+                    placeholder="Write something..."
+                    required
+                ></textarea>
+
+                <button type="submit">Save Note</button>
+            </form>
+        </section>
+
+        <section class="notes-section">
+            <h2>Your Notes</h2>
+
+            {% if notes %}
+                <div class="notes-grid">
+                    {% for note in notes %}
+                        <div class="note-card">
+                            <h3>{{ note.title }}</h3>
+                            <p>{{ note.content }}</p>
+
+                            <form action="/delete/{{ note.id }}" method="POST">
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty">No notes yet. Create your first note!</p>
+            {% endif %}
+        </section>
+    </div>
+
+</body>
+</html>
